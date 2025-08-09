@@ -13,7 +13,7 @@ This project is perfect for beginners learning TypeScript and basic game program
 
 ## 🎮 Screenshot
 
-![Catch the Star Gameplay](assets/screenshot.png)
+![Catch the Star Gameplay](assets/image.png)
 
 
 ## ⚙️ Installation
