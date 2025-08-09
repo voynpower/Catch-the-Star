@@ -75,10 +75,22 @@ function draw() {
   }
 }
 
+// 1. Pauza holatini qo'shamiz
+let isPaused = false;
+
+// 2. Klaviaturadan 'p' tugmasi bosilganda pauza holatini o'zgartirish
+document.addEventListener("keydown", e => {
+  if (e.key === "p" || e.key === "P") {
+    isPaused = !isPaused;  // pauza holatini teskari qiladi
+  }
+  keys[e.key] = true;
+});
+
+
 // Yagona yadro: o'yin logikasi — pozitsiyalarni yangilaydi, kolliziyani tekshiradi va holatni o'zgartiradi
 function update() {
   // Agar o'yin tugagan bo'lsa — hech narsa yangilamaymiz (stop)
-  if (isGameOver) return; // isGameOver true bo'lsa update ishlamaydi
+  if (isGameOver || isPaused) return; // isGameOver true bo'lsa update ishlamaydi
 
   // Player harakatini yangilash — chap/ong tugmalariga qarab x ni o'zgartiramiz
   if ((keys["ArrowLeft"] || keys["a"] || keys["A"]) && player.x > 0) player.x -= player.speed;
